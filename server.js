@@ -34,6 +34,19 @@ const tasks = []; // ändra inte namnet på denna variabel
  * Konfigurera servern så att den kan ta emot data i JSON-format.
  * Skriv din kod här nedanför: ** */
 
+const express = require ('express');
+const app = express();
+
+//Konfigurerar servern så JSON-data kan tas emot och tolkas
+app.use(express.json());
+// Servern startas med variabeln PORT
+app.listen(PORT, () => {
+  console.log(`Servern körs på port ${PORT}`)
+})
+//Uppgift 1 är testad och bekräftad att fungera i terminalen.
+
+
+
 /* ** Uppgift 2:
  * Skapa endpointen GET /tasks.
  * Svaret ska bestå av hela tasks-arrayen, dvs. *alla* tasks.
