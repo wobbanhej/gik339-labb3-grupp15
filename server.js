@@ -53,6 +53,12 @@ app.listen(PORT, () => {
  *
  * Skriv din kod här nedanför: ** */
 
+//Lägger till GET /tasks som returnerar tasks-arrayen
+app.get('/tasks', (req, res) => {
+  res.status(200).json(tasks);
+});
+//Testade med npm test -- -t "Uppgift 2" och fått bekräftat att den fungerar.
+
 /* ** Uppgift 3:
  * Skapa endpointen POST /tasks. Den ska simulera att en ny uppgift (task) skapas,
  * genom att lägga till den i tasks-arrayen.
