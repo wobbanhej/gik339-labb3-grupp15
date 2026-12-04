@@ -71,6 +71,21 @@ app.get('/tasks', (req, res) => {
  * Annars ska servern svara med den skapade uppgiften och en statuskod som visar att något har skapats.
  *
  * Skriv din kod här nedanför: ** */
+app.post('/tasks',(req, res) => {
+  const { title, dueDate } = req.body;
+
+  if (!title) {
+    return res.status(422).json({ error: 'title saknas'});
+  }
+  const newTask = {
+    id: nextId(),
+    title: title,
+    dueDate: dueDate,
+    done: false
+  }
+  tasks.push(newTask);
+  res.status(201).json(newTask);
+});
 
 /* ** Uppgift 4:
  * Skapa en GET-endpoint för att hämta *en* task.
