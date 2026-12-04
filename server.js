@@ -93,3 +93,13 @@ app.post('/tasks',(req, res) => {
  * Servern ska svara med den task som hittas, eller med en lämplig felkod om ingen task med det id:t finns.
  *
  * Skriv din kod här nedanför: ** */
+
+app.get('/tasks/:id', (req, res) => {
+  const { id } = req.params;
+  const task = tasks.find((t) => t.id === id);
+  
+  if (!task) {
+    return res.status(404).json({ error: 'Uppgiften hittades inte'});
+  }
+  return res.status(200).json(task);
+}) 
